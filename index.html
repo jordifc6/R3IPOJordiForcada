@@ -1,0 +1,501 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GoodApp – Prototip Baixa Fidelitat · Jordi Forcada</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="top-bar">
+  <div>
+    <strong>GoodApp – Prototip R3</strong><br>
+    <span style="opacity:0.8;font-size:11px">Jordi Forcada Cuixeres · Enginyeria Informàtica · IPO 2025–26</span>
+  </div>
+  <span class="req-label" id="reqLabel">R1: Descoberta</span>
+</div>
+
+<div class="nav-tabs">
+  <button class="nav-tab active" onclick="goScreen('s-descoberta')">P1 · Descoberta</button>
+  <button class="nav-tab" onclick="goScreen('s-resultats')">P2 · Resultats</button>
+  <button class="nav-tab" onclick="goScreen('s-fitxa')">P3 · Fitxa</button>
+  <button class="nav-tab" onclick="goScreen('s-preferencies')">P4 · Preferències</button>
+  <button class="nav-tab" onclick="goScreen('s-inici')">P5 · Inici R3</button>
+  <button class="nav-tab" onclick="goScreen('s-progres')">P6 · Progrés</button>
+  <button class="nav-tab" onclick="goScreen('s-objectius')">P7 · Objectius</button>
+  <button class="nav-tab" onclick="goScreen('s-metriques')">P8 · Mètriques</button>
+</div>
+
+<div class="device-wrapper">
+<div class="device">
+  <div class="device-notch"><div class="device-notch-pill"></div></div>
+
+  <div class="screen active" id="s-descoberta">
+    <div class="app-bar">
+      <span class="app-bar-logo">📚 GoodApp</span>
+      <button class="back-btn" onclick="goScreen('s-preferencies')" title="Preferències">⚙️</button>
+    </div>
+    <div class="content">
+      <div class="search-bar">
+        <span class="search-icon">🔍</span>
+        <input type="text" placeholder="Cerca per títol, autor, gènere..." id="searchInput">
+      </div>
+      <div class="filter-row">
+        <span class="filter-label">Filtres:</span>
+        <span class="pill active" onclick="togglePill(this)">Tot</span>
+        <span class="pill" onclick="togglePill(this)">Ci-fi</span>
+        <span class="pill" onclick="togglePill(this)">Novel·la</span>
+        <span class="pill" onclick="togglePill(this)">Terror</span>
+        <span class="pill" onclick="togglePill(this)">Català</span>
+        <span class="pill" onclick="togglePill(this)">Castellà</span>
+        <span class="pill" onclick="goScreen('s-resultats')">+Filtres avançats</span>
+      </div>
+
+      <div class="section-title">📖 Recomanats per a tu</div>
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#E3F2FD">📘</div>
+        <div class="book-info">
+          <div class="book-title">El problema dels tres cossos</div>
+          <div class="book-author">Liu Cixin · 2008</div>
+          <div class="book-meta">
+            <span class="stars">★★★★☆</span><span style="font-size:12px;color:var(--gray)">4.4</span>
+            <span class="badge badge-genre">Ci-fi</span>
+            <span class="badge badge-lang">Català</span>
+          </div>
+          <span class="badge badge-reason">💡 Perquè has llegit Dune</span>
+        </div>
+      </div>
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#FCE4EC">📕</div>
+        <div class="book-info">
+          <div class="book-title">Solaris</div>
+          <div class="book-author">Stanisław Lem · 1961</div>
+          <div class="book-meta">
+            <span class="stars">★★★★★</span><span style="font-size:12px;color:var(--gray)">4.7</span>
+            <span class="badge badge-genre">Ci-fi</span>
+          </div>
+          <span class="badge badge-reason">🌟 Popular al teu gènere</span>
+        </div>
+      </div>
+
+      <div class="section-title">🔥 Populars aquesta setmana</div>
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#F3E5F5">📗</div>
+        <div class="book-info">
+          <div class="book-title">Fahrenheit 451</div>
+          <div class="book-author">Ray Bradbury · 1953</div>
+          <div class="book-meta">
+            <span class="stars">★★★★☆</span><span style="font-size:12px;color:var(--gray)">4.2</span>
+            <span class="badge badge-genre">Distopia</span>
+            <span class="badge badge-lang">Català</span>
+          </div>
+          <span class="badge badge-reason">📈 Popular a Ci-fi en català</span>
+        </div>
+      </div>
+
+      <div class="section-title">⏱️ Curts per llegir avui</div>
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#E8F5E9">📙</div>
+        <div class="book-info">
+          <div class="book-title">La metamorfosi</div>
+          <div class="book-author">Franz Kafka · 1915</div>
+          <div class="book-meta">
+            <span class="stars">★★★★★</span><span style="font-size:12px;color:var(--gray)">4.5</span>
+            <span class="badge badge-genre">Clàssic</span>
+          </div>
+          <span class="badge badge-reason">⚡ 95 pàg · ~2h de lectura</span>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">P1 – Descoberta (R1)</div>
+    <div class="bottom-nav">
+      <button class="nav-item active"><span class="nav-icon">🏠</span><span class="nav-text">Inici</span></button>
+      <button class="nav-item" onclick="goScreen('s-resultats')"><span class="nav-icon">🔍</span><span class="nav-text">Cerca</span></button>
+      <button class="nav-item" onclick="goScreen('s-inici')"><span class="nav-icon">📖</span><span class="nav-text">Lectura</span></button>
+      <button class="nav-item" onclick="goScreen('s-metriques')"><span class="nav-icon">📊</span><span class="nav-text">Mètriques</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="s-resultats">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-descoberta')">← Descoberta</button>
+      <span style="font-size:12px;opacity:0.9">Ci-fi · Català</span>
+    </div>
+    <div class="content">
+      <div class="callout"><strong>🔎 Filtres actius:</strong></div>
+      <div class="filter-row" style="margin-top:6px">
+        <span class="pill active removable">Ci-fi</span>
+        <span class="pill active removable">Català</span>
+        <span class="pill active removable">★4+</span>
+        <span class="pill" onclick="goScreen('s-descoberta')">+ Afegir filtre</span>
+      </div>
+      <div style="font-size:12px;color:var(--gray);margin-bottom:12px">3 resultats trobats</div>
+
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#ECEFF1">📗</div>
+        <div class="book-info">
+          <div class="book-title">Fahrenheit 451</div>
+          <div class="book-author">Ray Bradbury</div>
+          <div class="book-meta">
+            <span class="stars">★★★★☆</span><span style="font-size:12px;color:var(--gray)">4.2</span>
+            <span class="badge badge-lang">Català</span>
+          </div>
+          <div style="font-size:11px;color:var(--gray);margin:3px 0">340 pàg · Distopia</div>
+          <button class="btn btn-sm" onclick="event.stopPropagation(); showToast('📚 Fahrenheit 451 afegit a la teva llista!')">+ Afegir a llista</button>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#FAFAFA">📘</div>
+        <div class="book-info">
+          <div class="book-title">1984</div>
+          <div class="book-author">George Orwell</div>
+          <div class="book-meta">
+            <span class="stars">★★★★★</span><span style="font-size:12px;color:var(--gray)">4.8</span>
+            <span class="badge badge-lang">Català</span>
+          </div>
+          <div style="font-size:11px;color:var(--gray);margin:3px 0">328 pàg · Distopia</div>
+          <button class="btn btn-sm" onclick="event.stopPropagation(); showToast('📚 1984 afegit a la teva llista!')">+ Afegir a llista</button>
+        </div>
+      </div>
+
+      <div class="book-card" onclick="goScreen('s-fitxa')">
+        <div class="book-cover" style="background:#E8F5E9">📙</div>
+        <div class="book-info">
+          <div class="book-title">El problema dels tres cossos</div>
+          <div class="book-author">Liu Cixin</div>
+          <div class="book-meta">
+            <span class="stars">★★★★☆</span><span style="font-size:12px;color:var(--gray)">4.4</span>
+            <span class="badge badge-lang">Català</span>
+          </div>
+          <div style="font-size:11px;color:var(--gray);margin:3px 0">512 pàg · Ci-fi</div>
+          <button class="btn btn-sm" onclick="event.stopPropagation(); showToast('📚 El problema dels tres cossos afegit!')">+ Afegir a llista</button>
+        </div>
+      </div>
+      <div class="callout"><strong>💡 Solució R2:</strong> El filtre d'idioma és sempre visible com a píndola activa, resolent el pain point de Goodreads on estava ocult.</div>
+    </div>
+    <div class="screen-label">P2 – Resultats filtrats (R1)</div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goScreen('s-descoberta')"><span class="nav-icon">🏠</span><span class="nav-text">Inici</span></button>
+      <button class="nav-item active"><span class="nav-icon">🔍</span><span class="nav-text">Cerca</span></button>
+      <button class="nav-item" onclick="goScreen('s-inici')"><span class="nav-icon">📖</span><span class="nav-text">Lectura</span></button>
+      <button class="nav-item" onclick="goScreen('s-metriques')"><span class="nav-icon">📊</span><span class="nav-text">Mètriques</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="s-fitxa">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-resultats')">← Resultats</button>
+      <span class="app-bar-title" style="font-size:14px">Fitxa del llibre</span>
+    </div>
+    <div class="book-detail-cover">
+      <div class="big-cover" style="background:#ECEFF1">📘</div>
+      <div>
+        <div style="font-size:16px;font-weight:800;color:#1a1a1a">1984</div>
+        <div style="font-size:13px;color:var(--gray);margin-bottom:4px">George Orwell · 1949</div>
+        <div style="display:flex;align-items:center;gap:6px;margin-bottom:6px">
+          <span class="stars" style="font-size:14px">★★★★★</span>
+          <span style="font-size:14px;font-weight:700">4.8</span>
+          <span style="font-size:11px;color:var(--gray)">(148.2k valoracions)</span>
+        </div>
+        <div class="chip-row">
+          <span class="chip">Distopia</span>
+          <span class="chip">Política</span>
+          <span class="chip">Clàssic</span>
+        </div>
+        <div style="font-size:11px;color:var(--gray);margin-top:4px">328 pàg · Català · Dificultat: Mitjana</div>
+      </div>
+    </div>
+    <div class="content">
+      <label class="toggle-spoiler">
+        <input type="checkbox" checked id="spoilerToggle" onchange="toggleSpoiler()">
+        <span>🛡️ Sense spoilers actiu</span>
+      </label>
+      <div class="divider"></div>
+      <div style="font-size:13px;line-height:1.6;color:#333;margin-bottom:10px" id="sinopsiText">
+        Una distopia on el Gran Germà vigila cada pensament. La llengua, la memòria i la veritat són armes del poder en un món on la realitat mateixa és controlada.
+      </div>
+      <button style="background:none;border:none;color:var(--mid-blue);font-size:12px;cursor:pointer;padding:0">Mostrar més ▼</button>
+      <div class="divider"></div>
+      <div class="section-title">💬 Ressenyes més útils</div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:10px;margin-bottom:8px;font-size:12px;color:var(--gray);line-height:1.5">
+        <strong style="color:#1a1a1a">⭐⭐⭐⭐⭐ Gerard M.</strong><br>
+        "Imprescindible. Aterrador per la seva actualitat. El llegeixo per segon cop i segueix sent igual d'impactant."
+      </div>
+      <div style="background:var(--light-gray);border-radius:8px;padding:10px;margin-bottom:14px;font-size:12px;color:var(--gray);line-height:1.5">
+        <strong style="color:#1a1a1a">⭐⭐⭐⭐ Isabel R.</strong><br>
+        "Difícil de llegir a estones, però molt recomanable. La narrativa és densa però enganxosa."
+      </div>
+      <button class="btn" onclick="showToast('🎉 1984 afegit a «Vull llegir-lo»!')">📚 Vull llegir-lo</button>
+      <button class="btn btn-outline" style="margin-top:8px">👁️ Llegir mostra</button>
+      <div class="callout" style="margin-top:10px"><strong>💡 Solució R2:</strong> El botó principal 'Vull llegir-lo' és prominent i en blau. La valoració és un element secundari, resol la confusió detectada al test.</div>
+    </div>
+    <div class="screen-label">P3 – Fitxa del llibre (R1)</div>
+  </div>
+
+  <div class="screen" id="s-preferencies">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-descoberta')">← Enrere</button>
+      <span class="app-bar-title" style="font-size:14px">Les meves preferències</span>
+    </div>
+    <div class="content">
+      <div class="section-title">🎭 Gèneres favorits</div>
+      <div class="chip-row">
+        <span class="pill active" onclick="togglePill(this)">Ci-fi</span>
+        <span class="pill active" onclick="togglePill(this)">Distopia</span>
+        <span class="pill active" onclick="togglePill(this)">Terror</span>
+        <span class="pill" onclick="togglePill(this)">Romàntic</span>
+        <span class="pill" onclick="togglePill(this)">Thriller</span>
+        <span class="pill" onclick="togglePill(this)">Fantasia</span>
+      </div>
+      <div class="section-title">📱 Format preferit</div>
+      <div class="filter-row">
+        <span class="pill active" onclick="togglePill(this)">E-book</span>
+        <span class="pill" onclick="togglePill(this)">Paper</span>
+        <span class="pill" onclick="togglePill(this)">Àudio</span>
+      </div>
+      <div class="section-title">📏 Longitud màxima</div>
+      <div class="slider-container">
+        <div class="slider-label"><span>100 pàg</span><span id="longPctVal" style="color:var(--mid-blue);font-size:16px;font-weight:800">400 pàg</span><span>800 pàg</span></div>
+        <input type="range" min="100" max="800" value="400" step="50" oninput="document.getElementById('longPctVal').textContent=this.value+' pàg'">
+        <div class="slider-vals"><span>Curt</span><span>Mitjà</span><span>Llarg</span></div>
+      </div>
+      <div class="section-title">🚫 Temes a evitar</div>
+      <div class="chip-row">
+        <span class="pill active removable" onclick="this.remove()">Violència extrema</span>
+        <span class="pill" onclick="togglePill(this)">Contingut adult</span>
+        <span class="pill" onclick="togglePill(this)">Cruesa animal</span>
+      </div>
+      <button class="btn btn-green" style="margin-top:16px" onclick="showToast('✅ Preferències desades correctament!');setTimeout(()=>goScreen('s-descoberta'),600)">Aplicar canvis</button>
+    </div>
+    <div class="screen-label">P4 – Preferències (R1)</div>
+  </div>
+
+  <div class="screen" id="s-inici">
+    <div class="app-bar">
+      <span class="app-bar-logo">📚 GoodApp</span>
+      <button class="back-btn" onclick="goScreen('s-metriques')">📊</button>
+    </div>
+    <div class="content">
+      <div class="section-title">📖 Continua llegint</div>
+      <div class="hero-card" onclick="goScreen('s-progres')">
+        <div class="book-cover" style="background:rgba(255,255,255,0.15);font-size:32px">📗</div>
+        <div class="hero-info">
+          <div class="hero-label">En curs · Autodesuat ✓</div>
+          <div class="hero-title">La senyora Dalloway</div>
+          <div class="hero-subtitle">Virginia Woolf · p. 87 de 194 · ~45 min restants</div>
+          <div class="progress-bar"><div class="progress-fill" style="width:45%"></div></div>
+          <div class="progress-pct">45%</div>
+          <button class="btn btn-green btn-sm" style="margin-top:4px" onclick="event.stopPropagation();goScreen('s-progres')">▶ Reprendre lectura</button>
+        </div>
+      </div>
+
+      <div class="section-title">🎯 Objectiu anual</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-number">5</div><div class="stat-label">llegits</div></div>
+        <div class="stat-box"><div class="stat-number">12</div><div class="stat-label">objectiu</div></div>
+        <div class="stat-box"><div class="stat-number">7</div><div class="stat-label">restants</div></div>
+      </div>
+      <div class="obj-bar-wrap">
+        <div class="obj-bar-label"><span>Progrés anual</span><span>5/12 (42%)</span></div>
+        <div class="obj-bar"><div class="obj-bar-fill" style="width:42%"></div></div>
+      </div>
+      <button class="btn btn-outline" onclick="goScreen('s-objectius')" style="margin-top:8px">⚙️ Gestionar objectius i recordatoris</button>
+
+      <div class="section-title">📚 A la llista de lectura</div>
+      <div class="book-card" style="cursor:default">
+        <div class="book-cover" style="background:#E3F2FD;font-size:20px">📘</div>
+        <div class="book-info">
+          <div class="book-title">El problema dels tres cossos</div>
+          <div class="book-author">Liu Cixin</div>
+          <div class="book-meta"><span class="badge badge-genre">Vull llegir-lo</span></div>
+        </div>
+      </div>
+    </div>
+    <div class="screen-label">P5 – Inici (R3)</div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goScreen('s-descoberta')"><span class="nav-icon">🏠</span><span class="nav-text">Inici</span></button>
+      <button class="nav-item" onclick="goScreen('s-resultats')"><span class="nav-icon">🔍</span><span class="nav-text">Cerca</span></button>
+      <button class="nav-item active"><span class="nav-icon">📖</span><span class="nav-text">Lectura</span></button>
+      <button class="nav-item" onclick="goScreen('s-metriques')"><span class="nav-icon">📊</span><span class="nav-text">Mètriques</span></button>
+    </div>
+  </div>
+
+  <div class="screen" id="s-progres">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-inici')">← Inici</button>
+      <span class="app-bar-title" style="font-size:14px">Actualitzar progrés</span>
+    </div>
+    <div class="content">
+      <div class="callout"><strong>📗 La senyora Dalloway</strong> · Virginia Woolf · 194 pàg</div>
+
+      <div class="section-title" style="margin-top:14px">📊 On ets ara?</div>
+      <div class="slider-container">
+        <div class="slider-label">
+          <span>Percentatge llegit</span>
+          <span id="progresVal" style="color:var(--mid-blue);font-size:18px;font-weight:800">45%</span>
+        </div>
+        <input type="range" min="0" max="100" value="45" step="1" id="progresSlider"
+          oninput="
+            document.getElementById('progresVal').textContent=this.value+'%';
+            document.getElementById('pageCalc').textContent=Math.round(this.value*194/100)+' pàg';
+          ">
+        <div class="slider-vals"><span>0%</span><span>50%</span><span>100%</span></div>
+      </div>
+      <div class="fix-tag" style="margin-bottom:10px">✅ Solució pain point: no cal saber la pàgina exacta</div>
+
+      <div style="margin-bottom:12px">
+        <div class="input-label">O introdueix la pàgina (opcional)</div>
+        <div style="display:flex;gap:8px;align-items:center">
+          <input class="input-field" type="number" placeholder="Ex: 87" min="1" max="194" style="flex:1"
+            oninput="if(this.value){let p=Math.round(this.value/194*100);document.getElementById('progresSlider').value=p;document.getElementById('progresVal').textContent=p+'%';document.getElementById('pageCalc').textContent=this.value+' pàg';}">
+          <div style="font-size:12px;color:var(--gray)">de 194 pàg</div>
+        </div>
+        <div style="font-size:12px;color:var(--mid-blue);margin-top:4px">≈ <span id="pageCalc">87 pàg</span></div>
+      </div>
+
+      <label style="display:flex;align-items:center;gap:8px;font-size:13px;cursor:pointer;margin-bottom:14px;padding:10px;background:var(--accent);border-radius:8px">
+        <input type="checkbox" style="accent-color:var(--mid-blue)"> Fins aquí he llegit avui ✓
+      </label>
+
+      <div style="margin-bottom:14px">
+        <div class="input-label">💬 Afegeix una nota o cita memorable (opcional)</div>
+        <textarea placeholder="Escriu aquí una cita memorable o nota personal..."></textarea>
+      </div>
+
+      <button class="btn btn-green" onclick="showToast('✅ Progrés desat correctament!')">💾 Desar progrés</button>
+      <div class="callout" style="margin-top:10px"><strong>🔔 Autoguardat actiu:</strong> La posició es desa automàticament cada 30 segons i en sortir.</div>
+    </div>
+    <div class="screen-label">P6 – Actualitzar progrés (R3)</div>
+  </div>
+
+  <div class="screen" id="s-objectius">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-inici')">← Inici</button>
+      <span class="app-bar-title" style="font-size:14px">Objectius i recordatoris</span>
+    </div>
+    <div class="content">
+      <div class="fix-tag" style="margin-bottom:10px">✅ Accessible des del context de lectura, no de la configuració general</div>
+
+      <div class="section-title">⏱️ Objectiu diari de lectura</div>
+      <div class="slider-container">
+        <div class="slider-label">
+          <span>5 min</span>
+          <span id="objDiariVal" style="color:var(--mid-blue);font-size:18px;font-weight:800">20 min</span>
+          <span>60 min</span>
+        </div>
+        <input type="range" min="5" max="60" value="20" step="5"
+          oninput="document.getElementById('objDiariVal').textContent=this.value+' min'">
+        <div class="slider-vals"><span>Poc</span><span>Moderat</span><span>Intens</span></div>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">🔔 Recordatori diari</div>
+          <div class="toggle-desc" id="recordatoriDesc">22:00 cada dia · Activat</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked onchange="document.getElementById('recordatoriDesc').textContent=this.checked?'22:00 cada dia · Activat':'Desactivat'">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">🏖️ Mode vacances</div>
+          <div class="toggle-desc">Pausa els objectius temporalment</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox">
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="toggle-row">
+        <div class="toggle-info">
+          <div class="toggle-title">🔥 Ratxa de lectura</div>
+          <div class="toggle-desc">Avisa si trenques la ratxa · Activat</div>
+        </div>
+        <label class="toggle">
+          <input type="checkbox" checked>
+          <span class="slider"></span>
+        </label>
+      </div>
+
+      <div class="section-title" style="margin-top:14px">📚 Objectiu anual</div>
+      <div class="slider-container">
+        <div class="slider-label">
+          <span>1 llibre</span>
+          <span id="objAnualVal" style="color:var(--mid-blue);font-size:18px;font-weight:800">12 llibres</span>
+          <span>52 llibres</span>
+        </div>
+        <input type="range" min="1" max="52" value="12"
+          oninput="document.getElementById('objAnualVal').textContent=this.value+' llibres'">
+      </div>
+
+      <button class="btn btn-green" onclick="showToast('✅ Configuració desada!');setTimeout(()=>goScreen('s-inici'),600)">💾 Desar configuració</button>
+    </div>
+    <div class="screen-label">P7 – Objectius i recordatoris (R3)</div>
+  </div>
+
+  <div class="screen" id="s-metriques">
+    <div class="app-bar">
+      <button class="back-btn" onclick="goScreen('s-inici')">← Inici</button>
+      <span class="app-bar-title" style="font-size:14px">Les meves mètriques</span>
+    </div>
+    <div class="content">
+      <div class="section-title">📗 Llibre actual</div>
+      <div style="font-size:13px;color:var(--gray);margin-bottom:6px">La senyora Dalloway · p. 87/194</div>
+      <div class="obj-bar-wrap">
+        <div class="obj-bar-label"><span>Progrés actual</span><span>45%</span></div>
+        <div class="obj-bar"><div class="obj-bar-fill" style="width:45%"></div></div>
+      </div>
+
+      <div class="section-title">🏆 Resum de lectura</div>
+      <div class="stats-row">
+        <div class="stat-box"><div class="stat-number">7</div><div class="stat-label">dies ratxa 🔥</div></div>
+        <div class="stat-box"><div class="stat-number">5/12</div><div class="stat-label">llibres/any</div></div>
+        <div class="stat-box"><div class="stat-number">22m</div><div class="stat-label">sessió mitjana</div></div>
+      </div>
+
+      <div class="section-title">📅 Temps de lectura per dia</div>
+      <div style="margin-bottom:6px">
+        <div class="metric-bar-row"><span class="metric-bar-label">Dl</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:60%"></div></div><span class="metric-bar-val">24m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Dm</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:30%"></div></div><span class="metric-bar-val">12m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Dc</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:75%"></div></div><span class="metric-bar-val">30m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Dj</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:50%"></div></div><span class="metric-bar-val">20m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Dv</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:90%"></div></div><span class="metric-bar-val">36m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Ds</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:100%"></div></div><span class="metric-bar-val">40m</span></div>
+        <div class="metric-bar-row"><span class="metric-bar-label">Dg</span><div class="metric-bar-bg"><div class="metric-bar-fill" style="width:55%"></div></div><span class="metric-bar-val">22m</span></div>
+      </div>
+
+      <div class="section-title">📚 Historial recent</div>
+      <div style="font-size:13px;color:var(--gray);line-height:2">
+        ✅ 1984 · George Orwell<br>
+        ✅ Dune · Frank Herbert<br>
+        ✅ La metamorfosi · Kafka<br>
+        ✅ Els jocs de la fam · Collins<br>
+        ✅ Fahrenheit 451 · Bradbury
+      </div>
+    </div>
+    <div class="screen-label">P8 – Mètriques (R3)</div>
+    <div class="bottom-nav">
+      <button class="nav-item" onclick="goScreen('s-descoberta')"><span class="nav-icon">🏠</span><span class="nav-text">Inici</span></button>
+      <button class="nav-item" onclick="goScreen('s-resultats')"><span class="nav-icon">🔍</span><span class="nav-text">Cerca</span></button>
+      <button class="nav-item" onclick="goScreen('s-inici')"><span class="nav-icon">📖</span><span class="nav-text">Lectura</span></button>
+      <button class="nav-item active"><span class="nav-icon">📊</span><span class="nav-text">Mètriques</span></button>
+    </div>
+  </div>
+
+</div>
+</div>
+
+<div class="toast" id="toast">
+  <span id="toastMsg">Acció realitzada</span>
+  <span class="toast-undo" onclick="hideToast()">Desfés</span>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
